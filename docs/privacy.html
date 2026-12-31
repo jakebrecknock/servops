@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy · ServOps</title>
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script src="theme.js"></script>
+</head>
+<body>
+<header class="topbar"><div class="in"><a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="26" height="26" rx="2" fill="currentColor"/><rect x="3" y="9" width="26" height="5" fill="#ff6a13"/><path d="M9 20h14M9 24h9" stroke="#fff" stroke-width="2.5" fill="none"/></svg>ServOps</a><span class="grow"></span><a class="btn small" href="app.html">Open ServOps</a></div></header>
+<main class="doc"><article class="sheet">
+<h1>Privacy notice</h1>
+<p class="updated">Last updated December 31, 2026</p>
+<p>This notice explains what ServOps collects, why, who helps us process it, and the choices you have. ServOps is run by Beacan Mottl and Jake Brecknock. Contact: <a href="mailto:helpdesk@servops.com">helpdesk@servops.com</a>.</p>
+
+<h2>Who decides what happens to your data</h2>
+<p>If you use ServOps through your job, your employer or the hospitality company that runs your venue controls the venue's data and decides who can see it. We process it on their behalf. For requests about that data (for example, removing your name from old records), contact your venue manager; we'll help them. For your own account, use the controls in the app or write to us.</p>
+
+<h2>What we collect</h2>
+<ul>
+<li><b>Account details:</b> your name and role. For office accounts, your email address. Crew accounts need no email.</li>
+<li><b>What you do in ServOps:</b> counts, restock and facilities requests, checklist ticks, messages to the assistant and replies, each with the time and who did it. That record is the point of the product: every hand-off has a time.</li>
+<li><b>Sign-in data:</b> a random session token stored in your browser's local storage (not a tracking cookie), and a hashed copy on our server. When you last used ServOps, to the hour.</li>
+<li><b>Technical data:</b> your IP address is used briefly to rate-limit sign-in attempts and stop abuse. We don't store it with your account.</li>
+<li><b>Voice counts:</b> when you use "Say the count", your browser's own speech recognition turns speech into text on your device or through your browser maker's service (Google for Chrome, Apple for Safari) under their privacy terms. ServOps receives only the resulting numbers, never audio.</li>
+</ul>
+
+<h2>What we don't collect or do</h2>
+<ul>
+<li>No location tracking, no contacts, no photos.</li>
+<li>No advertising, no selling or renting data, no third-party analytics or tracking scripts.</li>
+<li>No per-person performance scores. Night reports are per bar and per night.</li>
+</ul>
+
+<h2>Why we use it</h2>
+<p>To run ServOps for your venue (show the right bar, route requests, build reports), to secure accounts and prevent abuse, to answer support requests, and to fix problems. We rely on performing our contract with your venue, and on our legitimate interest in keeping the service secure.</p>
+
+<h2>The ops assistant and AI</h2>
+<p>Most assistant answers come from fixed rules in our own code and never leave ServOps. A venue can turn on an AI model (Claude, by Anthropic) for messages the rules can't place. When it's on, that message plus the context needed to answer it (your name and role, your bar, tonight's schedule, checklist, item list and your bar's open requests) is sent to Anthropic. Under Anthropic's commercial terms, API data is not used to train their models. Other people's messages are never included.</p>
+
+<h2>Who helps us run ServOps</h2>
+<ul>
+<li><b>Cloudflare</b>: hosts the API, database and live updates.</li>
+<li><b>GitHub</b> (Pages): hosts the website files. It doesn't receive your venue data.</li>
+<li><b>Resend</b>: sends sign-in code emails (office accounts only).</li>
+<li><b>Anthropic</b>: only if your venue turns on the AI assistant, as described above.</li>
+</ul>
+<p>These providers process data on our instructions. Data is stored and processed in the United States and other places where these providers operate.</p>
+
+<h2>How long we keep it</h2>
+<ul>
+<li>Detailed game-night records (requests, counts, messages) for the most recent six closed nights per venue; older nights keep only their summary report.</li>
+<li>Reports and venue setup until the venue's managers delete the venue.</li>
+<li>Demo accounts and sample venues: 48 hours.</li>
+<li>Sessions: 30 days for office accounts, 120 days for crew, then you sign in again. Sign-in codes: deleted within a day.</li>
+<li>When you're removed from a venue, your crew account is deleted. Records you made stay in the venue's history, attributed to your name, because the venue relies on them.</li>
+</ul>
+
+<h2>Your choices and rights</h2>
+<ul>
+<li><b>Download your data:</b> Account → Download my data.</li>
+<li><b>Correct your name:</b> Account → Your name.</li>
+<li><b>Delete your account:</b> Account → Delete account.</li>
+<li>Depending on where you live (for example California or the EU/UK), you may have rights to access, correct, delete or port your data, and to object to or restrict processing. Write to <a href="mailto:helpdesk@servops.com">helpdesk@servops.com</a>; we'll respond within 30 days. We won't treat you differently for using these rights.</li>
+</ul>
+
+<h2>Security</h2>
+<p>See our <a href="security.html">security page</a> for how we protect accounts and data.</p>
+
+<h2>Children</h2>
+<p>ServOps is for people 16 and older working at venues. We don't knowingly collect data from children under 16.</p>
+
+<h2>Changes</h2>
+<p>We'll update the date above when this notice changes, and tell office users about material changes by email or in the app.</p>
+</article></main>
+<footer class="foot"><div class="in"><span>© 2026 ServOps</span><nav aria-label="Legal"><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="security.html">Security</a><a href="mailto:helpdesk@servops.com">helpdesk@servops.com</a></nav></div></footer>
+</body>
+</html>

@@ -1,0 +1,51 @@
+name = "servops-api"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+# Sites allowed to call this API (comma separated, no trailing slash).
+ALLOWED_ORIGINS = "https://jakebrecknock.com,https://www.jakebrecknock.com,https://jakebrecknock.github.io"
+EMAIL_FROM = "ServOps <sign-in@servops.com>"   # needs a domain verified in Resend
+EMAIL_DAILY_LIMIT = "95"                          # Resend's free plan allows 100 a day
+DEMO_DAILY_LIMIT = "200"                          # shared demo venues made per day
+# Crew assistant. Code answers the clear cases for free; Claude only sees what code can't place,
+# and only once ANTHROPIC_API_KEY is set. Until then those messages go straight to a manager.
+AI_MODEL = "claude-haiku-5-5"
+AI_DAILY_LIMIT = "300"                            # Claude calls per venue per day
+# Secrets, set with "npx wrangler secret put NAME" (never in this file):
+#   RESEND_API_KEY       sends sign-in codes
+#   ANTHROPIC_API_KEY    turns on the Claude assistant (optional)
+
+[[d1_databases]]
+binding = "DB"
+database_name = "servops"
+database_id = "REPLACE_WITH_ID_FROM_wrangler_d1_create"   # npx wrangler d1 create servops
+migrations_dir = "migrations"
+
+[[durable_objects.bindings]]
+name = "VENUES"
+class_name = "VenueRoom"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["VenueRoom"]
+
+# Sign-in, joining and demo creation: 10 a minute per IP.
+[[ratelimits]]
+name = "LIMITER"
+namespace_id = "2001"
+  [ratelimits.simple]
+  limit = 10
+  period = 60
+
+# Crew actions (counts, requests, messages): 120 a minute per person.
+[[ratelimits]]
+name = "ACT_LIMITER"
+namespace_id = "2002"
+  [ratelimits.simple]
+  limit = 120
+  period = 60
+
+# Daily cleanup of expired demo venues, sessions and codes.
+[triggers]
+crons = ["23 9 * * *"]

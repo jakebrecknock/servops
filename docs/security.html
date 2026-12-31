@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security · ServOps</title>
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script src="theme.js"></script>
+</head>
+<body>
+<header class="topbar"><div class="in"><a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="26" height="26" rx="2" fill="currentColor"/><rect x="3" y="9" width="26" height="5" fill="#ff6a13"/><path d="M9 20h14M9 24h9" stroke="#fff" stroke-width="2.5" fill="none"/></svg>ServOps</a><span class="grow"></span><a class="btn small" href="app.html">Open ServOps</a></div></header>
+<main class="doc"><article class="sheet">
+<h1>Security</h1>
+<p class="updated">Last updated December 31, 2026</p>
+<p>A venue's crew, stock and timing data is business information. Here is how ServOps protects it, plainly stated, including what isn't done yet.</p>
+
+<h2>Accounts and sign-in</h2>
+<ul>
+<li>No passwords to steal. Office users sign in with a 6-digit code emailed to them, valid for 10 minutes, five tries at most, then a new code is needed. Sending codes is rate-limited per address and per network.</li>
+<li>Crew join with a single-purpose invite link that expires (1 to 30 days) and has a use limit. Invites for manager and warehouse roles also require an emailed sign-in.</li>
+<li>Session tokens are 256-bit random values. The server stores only their SHA-256 hashes, so a database copy can't be used to sign in.</li>
+<li>Removing someone from a venue signs them out immediately and closes their live connection.</li>
+</ul>
+
+<h2>Access control</h2>
+<ul>
+<li>Every change goes through one set of rules on the server, which checks the person's role: crew can act only for the bar they're on tonight, only warehouse and managers can assign runners, only managers can change the schedule, pars, team or settings.</li>
+<li>Who did something, and when, is stamped by the server, never by the phone. Requests that are cancelled are marked void, not deleted.</li>
+<li>Each venue's data lives in its own isolated store. People outside a venue get the same "not found" answer whether or not it exists.</li>
+<li>Crew members' messages are visible only to them and their managers.</li>
+<li>The AI assistant can only take the same actions the crew member could take with a tap, checked by the same rules. It never sees other people's messages.</li>
+</ul>
+
+<h2>The website</h2>
+<ul>
+<li>Strict content security policy: scripts only from ServOps itself, no third-party scripts, analytics or fonts.</li>
+<li>Everything people type is shown as plain text, never as HTML.</li>
+<li>The API only accepts requests from the ServOps site, limits request sizes, and rate-limits sign-in, joining and actions.</li>
+<li>Report downloads (CSV) are escaped so a cell can't run as a spreadsheet formula.</li>
+<li>All traffic is encrypted with HTTPS and secure WebSockets.</li>
+</ul>
+
+<h2>Not done yet</h2>
+<ul>
+<li>No independent audit or SOC 2 report yet.</li>
+<li>Single sign-on (Okta, Microsoft) for hospitality companies is planned, not built.</li>
+<li>Sign-in tokens are kept in browser storage, which is standard for web apps but means a malicious browser extension on a shared device could read them. Use ServOps on your own phone, and sign out on shared computers.</li>
+</ul>
+
+<h2>Reporting a problem</h2>
+<p>If you find a security issue, email <a href="mailto:helpdesk@servops.com">helpdesk@servops.com</a> with "Security" in the subject. Please give us a chance to fix it before telling others. We won't take action against good-faith research that avoids other people's data and doesn't disrupt the service.</p>
+</article></main>
+<footer class="foot"><div class="in"><span>© 2026 ServOps</span><nav aria-label="Legal"><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="security.html">Security</a><a href="mailto:helpdesk@servops.com">helpdesk@servops.com</a></nav></div></footer>
+</body>
+</html>

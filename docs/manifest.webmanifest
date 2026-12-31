@@ -1,0 +1,1 @@
+{ "name": "ServOps", "short_name": "ServOps", "start_url": "app.html", "display": "standalone", "background_color": "#e6e9eb", "theme_color": "#b38c5f", "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }] }

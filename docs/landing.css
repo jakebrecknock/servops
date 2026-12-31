@@ -1,0 +1,56 @@
+/* The landing page: the same labels, at poster scale. */
+.toplinks { display: none; gap: 20px; font-weight: 700; }
+.toplinks a { text-decoration: none; }
+.toplinks a:hover { text-decoration: underline; }
+@media (min-width: 760px) { .toplinks { display: flex; margin-right: 12px; } }
+.btn.big { min-height: 56px; padding: 0 24px; font-size: 1.05rem; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 16px; }
+
+.hero { max-width: 1180px; margin: 0 auto; padding: 36px 16px 56px; display: grid; gap: 36px; align-items: center; }
+@media (min-width: 960px) { .hero { grid-template-columns: 1fr 1fr; padding-top: 64px; padding-bottom: 80px; } }
+.hero h1 { font-size: clamp(3rem, 9vw, 5.6rem); line-height: .9; letter-spacing: -.01em; text-transform: uppercase; }
+.hero .lede { font-size: 1.25rem; margin: 18px 0 24px; max-width: 34ch; color: var(--ink-2); }
+.hero .row { gap: 12px; }
+.hero .sample-note { margin-top: 14px; }
+
+.switchboard { position: relative; display: grid; gap: 14px; }
+.texts { display: grid; gap: 8px; }
+.texts p { background: var(--ink); color: var(--label); padding: 9px 12px; border-radius: 3px; font-size: .95rem; max-width: 88%; animation: textin .5s both; }
+.texts p:nth-child(2) { margin-left: 8%; animation-delay: .15s; } .texts p:nth-child(3) { animation-delay: .3s; }
+.texts b { display: block; font: 700 .72rem/1.2 var(--font); letter-spacing: .08em; text-transform: uppercase; opacity: .75; }
+@keyframes textin { from { opacity: 0; transform: translateY(6px); } }
+.demo-label { max-width: 440px; }
+.demo-label.second { margin-left: auto; max-width: 380px; transform: rotate(1.2deg); }
+.demo-label .stamp { animation: thunk .32s cubic-bezier(.2, .9, .3, 1.2) both; }
+.demo-label .st1 { animation-delay: .9s; } .demo-label .st2 { animation-delay: 1.6s; } .demo-label .st3 { animation-delay: 2.3s; }
+
+.band { background: var(--kraft); color: var(--kraft-ink); background-image: repeating-linear-gradient(90deg, rgba(0,0,0,.035) 0 2px, transparent 2px 7px); padding: 56px 0; border-top: 2px solid var(--kraft-deep); border-bottom: 2px solid var(--kraft-deep); }
+.band h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); max-width: 22ch; }
+.band .muted { color: inherit; opacity: .85; }
+.handoffs { display: grid; gap: 28px; margin-top: 28px; }
+@media (min-width: 860px) { .handoffs { grid-template-columns: 1.5fr 1fr; } }
+.handoffs h3 { margin-bottom: 12px; font-size: 1.3rem; text-transform: uppercase; }
+.chain { list-style: none; padding: 0; margin: 0 0 12px; display: flex; flex-wrap: wrap; gap: 8px; counter-reset: c; }
+.chain li { counter-increment: c; background: var(--label); color: var(--ink); border: 2px solid var(--ink); padding: 8px 12px; font-weight: 700; display: inline-flex; gap: 8px; align-items: center; }
+.chain li::before { content: counter(c); font: 700 .8rem/1 var(--cond); background: var(--ink); color: var(--label); width: 20px; height: 20px; display: grid; place-items: center; border-radius: 50%; }
+.chain.short li { background: var(--ink); color: var(--label); }
+.chain.short li::before { background: var(--tape); color: var(--tape-ink); }
+
+.night { padding: 64px 16px; }
+.night h2, .honest h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin-bottom: 24px; }
+.phases { display: grid; gap: 16px; }
+@media (min-width: 860px) { .phases { grid-template-columns: repeat(3, 1fr); } }
+.phase { background: var(--label); border: 2px solid var(--rule-strong); border-top: 10px solid var(--ink); border-radius: 0; padding: 16px 18px; box-shadow: var(--shadow); }
+.phase:nth-child(2) { border-top-color: var(--tape); }
+.phase:nth-child(3) { border-top-color: var(--delivered); }
+.phase h3 { font-size: 1.35rem; text-transform: uppercase; margin-bottom: 8px; }
+.phase ul { margin: 0; padding-left: 18px; display: grid; gap: 8px; }
+.night .formula { margin-top: 22px; }
+
+.roles { display: grid; gap: 24px; }
+@media (min-width: 860px) { .roles { grid-template-columns: repeat(3, 1fr); } }
+.roles h3 { font-size: 1.4rem; text-transform: uppercase; margin-bottom: 6px; }
+.roles p { max-width: 42ch; }
+.honest { padding: 64px 16px 72px; }
+.honest p { max-width: 64ch; font-size: 1.1rem; margin-bottom: 12px; }
+.honest .row { margin-top: 18px; }

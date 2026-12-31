@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ServOps</title>
+<meta name="description" content="Prep and game-day operations for arena bars: counts, restocks and an ops assistant on every crew phone.">
+<meta name="theme-color" content="#b38c5f">
+<meta name="referrer" content="no-referrer">
+<!-- GitHub Pages can't send headers, so the content security policy lives here. connect-src lists the API. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://servops-api.jakebrecknock.workers.dev wss://servops-api.jakebrecknock.workers.dev http://localhost:8787 ws://localhost:8787; object-src 'none'; base-uri 'none'; form-action 'self'">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="fonts/barlow-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/barlow-condensed-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script src="theme.js"></script>
+<script src="vendor/qrcode.js" defer></script>
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<div id="root"><div class="welcome"><div class="skeleton" aria-label="Loading"></div></div></div>
+<noscript><p class="doc">ServOps needs JavaScript turned on.</p></noscript>
+</body>
+</html>

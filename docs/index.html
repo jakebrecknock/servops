@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ServOps · Game night, minus the chaos</title>
+<meta name="description" content="Counts, restocks and an ops assistant on every crew phone, so the arena bar manager stops being the switchboard.">
+<meta name="theme-color" content="#b38c5f">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta property="og:title" content="ServOps · Game night, minus the chaos">
+<meta property="og:description" content="Counts, restocks and an ops assistant on every crew phone.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/barlow-condensed-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="landing.css">
+<script src="theme.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="in">
+    <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="26" height="26" rx="2" fill="currentColor"/><rect x="3" y="9" width="26" height="5" fill="#ff6a13"/><path d="M9 20h14M9 24h9" stroke="#fff" stroke-width="2.5" fill="none"/></svg>ServOps</a>
+    <span class="grow"></span>
+    <nav class="toplinks" aria-label="Page"><a href="#how">How it works</a><a href="#roles">Who uses it</a><a href="security.html">Security</a></nav>
+    <a class="btn small" href="app.html">Sign in</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-copy">
+      <h1>Game night, minus the chaos.</h1>
+      <p class="lede">Counts, restocks and an ops assistant on every crew phone, so the manager stops being the switchboard.</p>
+      <div class="row">
+        <a class="btn primary big" href="app.html#demo">Open the live demo</a>
+        <a class="btn big" href="#how">See how a night runs</a>
+      </div>
+      <p class="sample-note">The demo is a sample arena an hour before doors. Nothing to install, and it runs on your phone.</p>
+    </div>
+
+    <div class="switchboard" aria-label="Four texts a manager gets before doors, and the labels ServOps makes from them">
+      <div class="texts" aria-hidden="true">
+        <p><b>Mike · Club Level</b>We're out of limes. Is anyone bringing a case??</p>
+        <p><b>Tony · Stand 115</b>Keg kicked. Need a light keg ASAP</p>
+        <p><b>Dre · Runner</b>Which bar am I on tonight? Nobody told me</p>
+      </div>
+      <article class="label out demo-label">
+        <div class="collar"></div>
+        <div class="lh"><span>Restock · #A3F9</span><span class="tag-out">Out</span></div>
+        <div class="perf"></div>
+        <div class="lb">
+          <div class="to">To Club Level Bar</div>
+          <div class="what">1 case Limes</div>
+          <div class="meta">From Mike Bauer · 7:46 PM · via assistant</div>
+          <div class="stamps">
+            <span class="stamp s-assigned st1">Assigned<small>Sam · 7:47 PM</small></span>
+            <span class="stamp s-picked st2">Picked up<small>Sam · 7:49 PM</small></span>
+            <span class="stamp s-delivered st3">Delivered<small>Sam · 7:53 PM</small></span>
+          </div>
+        </div>
+      </article>
+      <article class="label fam-beer demo-label second">
+        <div class="collar"></div>
+        <div class="lh"><span>Restock · #B71C</span><span class="tag-out">Out</span></div>
+        <div class="perf"></div>
+        <div class="lb">
+          <div class="to">To Stand 115</div>
+          <div class="what">1 keg Light keg</div>
+          <div class="meta">From Tony Russo · 7:41 PM · via assistant</div>
+          <div class="stamps"><span class="stamp s-assigned">Assigned<small>Luis · 7:42 PM</small></span></div>
+        </div>
+      </article>
+      <p class="sample-note">Sample names. Every text becomes a label with a time on every hand-off.</p>
+    </div>
+  </section>
+
+  <section class="band" id="how">
+    <div class="wrap">
+      <h2>One out-of-stock, the way it often goes: 7 hand-offs. With ServOps: 2.</h2>
+      <div class="handoffs">
+        <div>
+          <h3>Today</h3>
+          <ol class="chain"><li>Bar back</li><li>Radio</li><li>Manager</li><li>Phone call</li><li>Warehouse</li><li>Runner</li><li>Bar back</li></ol>
+          <p class="muted">Four people, and no record of when it was asked for or when it showed up.</p>
+        </div>
+        <div>
+          <h3>With ServOps</h3>
+          <ol class="chain short"><li>Bar back taps <b>Out</b></li><li>Runner delivers</li></ol>
+          <p class="muted">The warehouse sees it the moment it's sent. The manager never gets the call, and every step has a time.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap night">
+    <h2>How a game night runs</h2>
+    <div class="phases">
+      <div class="phase"><h3>Before doors</h3><ul><li><b>Schedule.</b> Who works which bar, with whom, set once.</li><li><b>Checklist.</b> Each crew phone shows the next task and when it's due.</li><li><b>Opening count.</b> Say it out loud or tap it, checked against par. Anything short becomes a restock in one tap.</li></ul></div>
+      <div class="phase"><h3>During the game</h3><ul><li><b>Out or low.</b> One tap, or tell the assistant. It goes straight to the warehouse queue.</li><li><b>Runner.</b> Assigned, picked up, delivered: each stamped with a time.</li><li><b>Ask.</b> "Which bar am I on?" gets answered on the spot. What needs a person goes to the manager.</li></ul></div>
+      <div class="phase"><h3>After</h3><ul><li><b>Closing count</b> at each bar after the crowd leaves.</li><li><b>Night report</b> per bar, ready for the office. No typing up paper sheets.</li></ul></div>
+    </div>
+    <p class="formula">Used = opening count + delivered − closing count</p>
+  </section>
+
+  <section class="band" id="roles">
+    <div class="wrap roles">
+      <div><h3>Bar backs and leads</h3><p>Their bar, partner, doors countdown and next task. Count, request, ask. Learnable in one shift: no email, no password, just scan the QR code from the manager.</p></div>
+      <div><h3>Warehouse</h3><p>Every out-of-stock in one queue, outs first. Assign a runner and track it until it's delivered.</p></div>
+      <div><h3>Managers</h3><p>Only what needs a person: questions the assistant couldn't answer, facilities issues, restocks waiting too long. Plus pars, the schedule and the night report.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap honest">
+    <h2>Where ServOps is today</h2>
+    <p>A working product, ready for a first pilot venue: crew phones, warehouse queue, manager board, voice counts and night reports all run on real data. There are no paying customers yet, and we won't pretend otherwise.</p>
+    <p>Running food and drinks at a venue and want to try it on real game nights? Write to <a href="mailto:helpdesk@servops.com">helpdesk@servops.com</a>.</p>
+    <div class="row"><a class="btn primary big" href="app.html#demo">Open the live demo</a></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="in">
+    <span>© 2026 ServOps · Beacan Mottl and Jake Brecknock</span>
+    <nav aria-label="Legal"><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="security.html">Security</a><a href="mailto:helpdesk@servops.com">helpdesk@servops.com</a></nav>
+  </div>
+</footer>
+</body>
+</html>
